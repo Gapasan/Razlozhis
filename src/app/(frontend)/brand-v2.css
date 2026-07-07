@@ -1,0 +1,461 @@
+/* Final v2 cascade. This file must remain after globals.css. */
+.home-v2 h2 + p,
+.product-page h2 + p,
+.inner-hero h1 + p,
+.catalog-hero h1 + p {
+  margin-top: 24px;
+}
+
+.home-v2 h3 + p,
+.product-page h3 + p {
+  margin-top: 12px;
+}
+
+.cinematic-hero {
+  position: relative;
+  display: flex;
+  min-height: calc(100svh - 82px);
+  overflow: hidden;
+  align-items: center;
+  background: var(--color-brand-forest);
+  color: white;
+}
+.cinematic-hero-image { object-fit: cover; object-position: center; }
+.cinematic-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(3 30 19 / 98%) 0%, rgb(3 30 19 / 84%) 38%, rgb(3 30 19 / 8%) 76%),
+    linear-gradient(0deg, rgb(3 30 19 / 80%), transparent 42%);
+}
+.cinematic-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(1320px, calc(100% - 64px));
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+  align-items: end;
+  gap: clamp(50px, 8vw, 130px);
+  padding-block: clamp(82px, 11vh, 130px) 150px;
+}
+.cinematic-hero .hero-copy { align-self: center; padding: 0; }
+.cinematic-hero .hero-copy h1 {
+  max-width: 940px;
+  margin: 25px 0;
+  color: white;
+  font-size: var(--font-display-xl);
+  line-height: .9;
+  letter-spacing: -.075em;
+}
+.cinematic-hero .hero-copy > p {
+  max-width: 680px;
+  color: rgb(255 255 255 / 76%);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+.cinematic-hero .ui-button-ghost { border-color: rgb(255 255 255 / 30%); color: white; }
+.cinematic-trust {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  width: min(1320px, calc(100% - 64px));
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  padding-block: 25px;
+  color: rgb(255 255 255 / 76%);
+}
+.scenario-dark { background: var(--color-brand-deep); }
+.scenario-dark h2, .scenario-dark h3 { color: white; }
+.scenario-dark .section-heading > p { color: rgb(255 255 255 / 60%); }
+.scenario-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.scenario-photo {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  min-height: 315px;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 28px;
+  background-position: center;
+  background-size: cover;
+  padding: 24px;
+  color: white;
+}
+.space-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(45px, 7vw, 90px);
+}
+.photo-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.production-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.production-list li { grid-template-columns: 56px 1fr auto; }
+.config-showcase-shell {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(55px, 10vw, 150px);
+}
+.case-mosaic { display: grid; grid-template-columns: 1.4fr .6fr; grid-template-rows: repeat(2, 300px); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.final-cta-section { background: var(--color-brand-deep); }
+.final-lead-card {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  border-radius: 36px;
+  background: var(--color-brand-forest);
+  color: white;
+}
+.final-lead-card h2 { color: white; }
+
+@media (max-width: 1120px) {
+  .cinematic-grid { grid-template-columns: 1fr; }
+  .hero-route-card { display: none; }
+  .scenario-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 840px) {
+  .cinematic-grid, .cinematic-trust { width: min(100% - 40px, 1320px); }
+  .space-layout, .config-showcase-shell, .final-lead-card, .dimensions-block, .materials-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .production-layout { grid-template-columns: 1fr; }
+  .photo-comparison { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 580px) {
+  .cinematic-hero { min-height: 760px; }
+  .cinematic-grid, .cinematic-trust { width: min(100% - 28px, 1320px); }
+  .cinematic-grid { padding-block: 55px 180px; }
+  .cinematic-hero .hero-copy h1 { font-size: clamp(3rem, 13.5vw, 4.1rem); }
+  .cinematic-hero .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cinematic-hero .hero-actions .ui-button:first-child { grid-column: 1 / -1; }
+  .scenario-card-grid {
+    display: flex;
+    overflow-x: auto;
+    margin-right: -14px;
+    padding-right: 14px;
+    scroll-snap-type: x mandatory;
+  }
+  .scenario-photo { min-width: min(82vw, 340px); scroll-snap-align: start; }
+  .fear-grid, .config-steps { grid-template-columns: 1fr; }
+  .case-mosaic { grid-template-columns: 1fr; grid-template-rows: 460px 310px 310px; }
+  .case-mosaic .case-large { grid-row: auto; }
+}
+
+.management-page {
+  background: #f4f7f2;
+  color: #172018;
+  min-height: 100vh;
+  padding: 34px 20px 64px;
+}
+
+.management-shell {
+  margin: 0 auto;
+  max-width: 1360px;
+}
+
+.management-header {
+  align-items: flex-end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.management-header p,
+.management-access p {
+  color: #009736;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.management-header h1,
+.management-access h1 {
+  font-size: 2.2rem;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.management-nav,
+.management-quick-links,
+.management-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.management-nav a,
+.management-quick-links a,
+.management-filters a,
+.management-link-button,
+.management-actions button,
+.management-primary {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #dfe8da;
+  border-radius: 8px;
+  color: #172018;
+  display: inline-flex;
+  font-weight: 750;
+  min-height: 40px;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+
+.management-primary,
+.management-actions button[type='submit'],
+.management-actions .management-primary {
+  background: #009736;
+  border-color: #009736;
+  color: white;
+}
+
+.management-danger {
+  background: #b42318 !important;
+  border-color: #b42318 !important;
+  color: white !important;
+}
+
+.management-metrics-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 22px 0;
+}
+
+.management-metric,
+.management-card,
+.management-table-wrap,
+.management-empty {
+  background: #ffffff;
+  border: 1px solid #dfe8da;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(23, 32, 24, .06);
+}
+
+.management-metric {
+  min-height: 122px;
+  padding: 18px;
+}
+
+.management-metric span,
+.management-detail-row span {
+  color: #667466;
+  display: block;
+  font-size: .85rem;
+}
+
+.management-metric strong {
+  display: block;
+  font-size: 1.75rem;
+  letter-spacing: 0;
+  margin-top: 8px;
+}
+
+.management-metric small {
+  color: #667466;
+}
+
+.management-section {
+  margin-top: 28px;
+}
+
+.management-section h2,
+.management-card h2,
+.management-actions h2,
+.management-detail h2 {
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  margin: 0 0 14px;
+}
+
+.management-table-wrap {
+  overflow-x: auto;
+}
+
+.management-table {
+  border-collapse: collapse;
+  min-width: 1080px;
+  width: 100%;
+}
+
+.management-table th,
+.management-table td {
+  border-bottom: 1px solid #edf2ea;
+  padding: 13px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.management-table th {
+  color: #667466;
+  font-size: .76rem;
+  text-transform: uppercase;
+}
+
+.management-badge {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: .78rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.management-badge-green { background: #e8f7ed; color: #007a2c; }
+.management-badge-yellow { background: #fff5d9; color: #855a00; }
+.management-badge-blue { background: #e8f1ff; color: #1757a6; }
+.management-badge-red { background: #ffe8e5; color: #b42318; }
+.management-badge-muted { background: #eef2ec; color: #667466; }
+
+.management-two-columns,
+.management-detail-grid,
+.management-lead-layout {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 22px;
+}
+
+.management-card {
+  padding: 20px;
+}
+
+.management-top-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.management-top-list li {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.management-detail {
+  display: grid;
+  gap: 22px;
+}
+
+.management-detail-row {
+  border-bottom: 1px solid #edf2ea;
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+}
+
+.management-summary {
+  background: #f4f7f2;
+  border-radius: 8px;
+  line-height: 1.55;
+  margin: 12px 0 0;
+  padding: 14px;
+}
+
+.management-json summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.management-json pre {
+  background: #172018;
+  border-radius: 8px;
+  color: white;
+  overflow: auto;
+  padding: 14px;
+}
+
+.management-actions {
+  align-self: start;
+  display: grid;
+  gap: 16px;
+}
+
+.management-actions form,
+.management-access form {
+  display: grid;
+  gap: 10px;
+}
+
+.management-actions label,
+.management-access label {
+  color: #667466;
+  display: grid;
+  font-weight: 750;
+  gap: 6px;
+}
+
+.management-actions input,
+.management-actions select,
+.management-actions textarea,
+.management-access input {
+  background: #ffffff;
+  border: 1px solid #d6e1d0;
+  border-radius: 8px;
+  color: #172018;
+  font: inherit;
+  min-height: 42px;
+  padding: 10px 12px;
+}
+
+.management-error {
+  background: #ffe8e5;
+  border-radius: 8px;
+  color: #b42318;
+  margin: 0;
+  padding: 10px;
+}
+
+.management-empty {
+  padding: 24px;
+}
+
+.management-overdue {
+  background: #fff7f5;
+}
+
+.management-problem-row {
+  background: #fffaf0;
+}
+
+.management-nowrap {
+  white-space: nowrap;
+}
+
+.management-access {
+  margin: 60px auto;
+  max-width: 460px;
+}
+
+.management-backline {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 980px) {
+  .management-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .management-metrics-grid,
+  .management-two-columns,
+  .management-detail-grid,
+  .management-lead-layout {
+    grid-template-columns: 1fr;
+  }
+}
